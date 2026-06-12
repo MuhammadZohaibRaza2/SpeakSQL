@@ -1,0 +1,59 @@
+# Prompt Engineering Document
+# Project: SpeakSQL / GenAI Final Project
+
+This document outlines the various prompts used during the development of the GenAI project, demonstrating proper prompt engineering techniques including Persona Adopting, Task Specification, Chain of Thought, Context Provision, and Few-Shot Prompting.
+
+---
+
+## 1. Data Preparation and Fine-Tuning (Model Training)
+**Prompt Technique:** Persona Adopting, Task Specification, Constraints
+**Prompt Used:**
+"You are an expert machine learning engineer specializing in NLP and LLM fine-tuning. I have a dataset of SQL schemas and natural language questions. I want to fine-tune the Qwen2.5-Coder-7B model using LoRA. Write a complete Python script using the Hugging Face PEFT library or Unsloth to load the model in 4-bit precision, apply the LoRA adapter, and train it on my dataset. Ensure the script handles tokenization of chat templates correctly and includes standard training hyperparameters suitable for a 7B model."
+
+---
+
+## 2. Developing the Text-to-SQL Backend (FastAPI)
+**Prompt Technique:** Chain of Thought, Constraints, Context Provision
+**Prompt Used:**
+"I am building a FastAPI backend for a text-to-SQL application called SpeakSQL. The backend needs to:
+1. Accept a user's natural language query and database schema via an API endpoint.
+2. Load a fine-tuned LoRA model (adapter) on top of a base Qwen model to generate the SQL query.
+3. Check the generated SQL for dangerous operations.
+4. Execute the SQL query safely on PostgreSQL or MongoDB.
+Step 1: Write the `model_service.py` to handle the model loading and inference. Optimize it for MPS (Apple Silicon).
+Step 2: Write the database connection logic using `psycopg2` and `pymongo`.
+Step 3: Combine them in `main.py` with FastAPI endpoints. 
+Constraints: Never allow dangerous SQL (DROP, DELETE, TRUNCATE) to execute without explicit user confirmation."
+
+---
+
+## 3. Developing the Frontend UI (React + Vite)
+**Prompt Technique:** Role Playing, Specificity, Technology Stack Constraints
+**Prompt Used:**
+"You are a senior frontend developer with a strong eye for UI/UX. I need a modern, sleek React frontend built with Vite for my SpeakSQL project. The UI should have:
+- A dark mode, premium glassmorphism design.
+- A connection panel to select and enter PostgreSQL or MongoDB credentials.
+- A chat interface where users can type their database questions.
+- A results area that clearly shows the generated SQL and formats the returned database rows into a readable table.
+Ensure the components are modular and responsive. Use standard CSS or Tailwind for styling."
+
+---
+
+## 4. LaTeX Report Generation
+**Prompt Technique:** Outline Provision, Formatting Rules
+**Prompt Used:**
+"Convert my detailed project report outline into professional LaTeX code. Use a clean, academic report document class. Include sections for Abstract, Introduction, Methodology (detailing the LoRA fine-tuning process and architecture), Results, and Conclusion. Format the text logically, use proper itemization, and provide placeholder commands (`\includegraphics`) for figures where the training loss graphs and database architecture diagrams will go."
+
+---
+
+## 5. Troubleshooting & Debugging MongoDB Connection
+**Prompt Technique:** Error Context Provision, Goal-Oriented
+**Prompt Used:**
+"I am trying to connect my SpeakSQL web application to my MongoDB Atlas cluster. I have the connection string input in my React UI, but I don't know the exact format required for Atlas. What is the correct connection string format for MongoDB Atlas, and how do I securely extract it from the Atlas dashboard to paste into my app?"
+
+---
+
+## 6. Resolving Missing Model Errors
+**Prompt Technique:** Context Provision, Scenario Testing
+**Prompt Used:**
+"I'm running the FastAPI backend locally, and I am getting the following error in the terminal: '❌ Model not found at /results/lora_model'. The server still starts but runs in 'error mode'. How can I update `model_service.py` to temporarily mock the SQL generation response so I can test the full UI chat functionality and database execution flow without needing to download the massive 7B model weights on my local machine?"
