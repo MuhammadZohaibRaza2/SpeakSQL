@@ -69,11 +69,13 @@ Use a MongoDB Atlas connection string in this format:
 mongodb+srv://<username>:<password>@<cluster-host>/<db>?retryWrites=true&w=majority&appName=<appName>
 ```
 
-Example:
+Example (redacted format):
 
 ```text
-mongodb+srv://my_user:my_pass@cluster0.xxxxx.mongodb.net/game?retryWrites=true&w=majority&appName=Cluster0
+mongodb+srv://<REDACTED>@cluster0.xxxxx.mongodb.net/<db>?retryWrites=true&w=majority&appName=<appName>
 ```
+
+Security note: never commit real database credentials or full production URIs to this repository.
 
 ## Project Layout
 
