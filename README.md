@@ -66,7 +66,7 @@ Open the app at:
 Use a MongoDB Atlas connection string in this format:
 
 ```text
-mongodb+srv://<username>:<password>@<cluster-host>/<db>?retryWrites=true&w=majority&appName=<appName>
+mongodb+srv://<REDACTED>@<cluster-host>/<db>?retryWrites=true&w=majority&appName=<appName>
 ```
 
 Example (redacted format):
