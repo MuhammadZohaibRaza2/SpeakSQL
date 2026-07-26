@@ -6,7 +6,7 @@ SpeakSQL is a natural-language-to-SQL web app that turns plain English questions
 
 - Natural language to SQL query generation
 - FastAPI backend for API and model orchestration
-- React frontend for chat-style interaction
+- React frontend for chat-style interaction 
 - Notebook-based data prep, evaluation, and fine-tuning experiments
 
 ## Requirements
