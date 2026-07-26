@@ -10,7 +10,7 @@ SpeakSQL is a natural-language-to-SQL web app that turns plain English questions
 - Notebook-based data prep, evaluation, and fine-tuning experiments
 
 ## Requirements
-
+ 
 - Python 3.11
 - Node.js 18+
 - MongoDB Atlas connection string for backend access
