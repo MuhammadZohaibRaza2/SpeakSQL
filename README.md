@@ -88,3 +88,5 @@ Security note: never commit real database credentials or full production URIs to
 
 - The default LoRA adapter was trained on a larger base model. If you have enough RAM, you can remove the `SPEAKSQL_BASE_MODEL` override and use the original base model.
 - Generated checkpoints, caches, and local environment files should stay out of version control.
+
+## Muhammad Zohaib Raza
